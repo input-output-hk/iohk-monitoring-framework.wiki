@@ -1,6 +1,3 @@
-This is a start page for benchmarking.
-
-
 ## Example benchmark run
 
 This is an excerpt of a real benchmark run from 2018-12-11. We highlight the observed metrics and the calculations  for the benchmark using the obtained results and graphs.
