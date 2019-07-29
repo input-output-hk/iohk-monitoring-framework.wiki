@@ -7,7 +7,7 @@ All traces end in the [[Switchboard]] which plays a central role in filtering lo
 
 ## µ-benchmarking
 
-Here, [[Benchmarking]] means micro-benchmarking that is observing counters and measurements over the duration of a function execution. This defines messages `ObserveOpen` before entering the function under measurement, `ObserveClose` after, and building the difference between the two as `ObserveDiff`.
+[[Micro-Benchmarking]] is observing counters and measurements over the duration of a function evaluation. This defines messages `ObserveOpen` before entering the function under measurement, `ObserveClose` after, and building the difference between the two as `ObserveDiff`.
 (see module [Cardano.BM.Observer.Monadic](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/iohk-monitoring/src/Cardano/BM/Observer/Monadic.lhs) for more details)
 
 ## system-benchmarking
