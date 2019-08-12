@@ -1,5 +1,9 @@
 This framework provides [[Logging]], [[Benchmarking]] and [[Monitoring]]
 
+## documentation
+
+[source code documentation](../IOHK-Monitoring.pdf) in PDF format. This document contains all source code and tests where types and function definitions can be followed through hyperlinks. The index at the end of the document also provide fast access to type or function definitions.
+
 ## logging
 
 [[Logging]] is based on contravariant [[Trace]]s which consume the observed values, or logged items, and connect them up in the hierarchy of traces.
