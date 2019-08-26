@@ -2,7 +2,7 @@ This framework provides [[Logging]], [[Benchmarking]] and [[Monitoring]]
 
 ## documentation
 
-[source code documentation](IOHK-Monitoring.pdf) in PDF format. This document contains all source code and tests where types and function definitions can be followed through hyperlinks. The index at the end of the document also provide fast access to type or function definitions.
+[source code documentation](../IOHK-Monitoring.pdf) in PDF format. This document contains all source code and tests where types and function definitions can be followed through hyperlinks. The index at the end of the document also provide fast access to type or function definitions.
 
 ## logging
 
