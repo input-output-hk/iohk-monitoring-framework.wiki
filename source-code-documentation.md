@@ -1,0 +1,1 @@
+![IOHK-Monitoring.pdf](IOHK-Monitoring.pdf)
