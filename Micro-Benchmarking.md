@@ -35,3 +35,15 @@ bracketObserveIO :: Configuration → Trace IO a → Severity → Text → IO t 
 ```
 
 It accepts a _Trace_ to which it logs items, adds a name to the context name and enters this with a _SubTrace_, and then the _IO_ action which will be evaluated.
+
+### example of `bracketObserveIO`
+
+```hs
+bracketObserveIO trace "observeDownload" $ do
+    license ← openURI "http://www.gnu.org/licenses/gpl.txt"
+    case license of
+       Right bs → logInfo trace $ pack $ BS8.unpack bs
+       Left e → logError trace $ "failed to download; error: " ++ (show e)
+    pure ()
+```
+Counters are evaluated before the evaluation and afterwards. We trace these as log items _ObserveOpen_ and _ObserveClose_, as well as the difference with type _ObserveDiff_.
