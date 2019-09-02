@@ -47,3 +47,19 @@ bracketObserveIO trace "observeDownload" $ do
     pure ()
 ```
 Counters are evaluated before the evaluation and afterwards. We trace these as log items _ObserveOpen_ and _ObserveClose_, as well as the difference with type _ObserveDiff_.
+
+## Configuration of mu-benchmarks
+Observed _STM_ actions or _IO_ functions enter a new named context with a _SubTrace_. Thus, they need a configuration of the behaviour of this _SubTrace_ in the new context. We can define this in the configuration for our example:  
+
+```hs
+CM.setSubTrace c "complex.observeDownload" (Just $ ObservableTrace [NetStats,IOStats])
+```
+
+This enables the capturing of network and I/O stats from the operating system. Other observables are implemented in [Cardano.BM.Data.Observable](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/iohk-monitoring/src/Cardano/BM/Data/Observable.lhs).  
+Captured observables need to be routed to backends. In our example we configure:  
+
+```hs
+CM.setBackends c "complex.observeIO" (Just [AggregationBK])
+```
+
+to direct observables from named context "complex.observeIO" to the _Aggregation_ backend.
