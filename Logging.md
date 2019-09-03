@@ -1,10 +1,10 @@
 Logging is the process of capturing observables and processing them, including eventual output to the console or in a file.  
 We distinguish between two levels of logging: first, the capturing of observables using the `contra-tracer` package, second the processing and routing of `LogObject` via the switchboard in package `iohk-monitoring`.  
 
-## package `contra-tracer`
+## package [`contra-tracer`](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/contra-tracer)
 The simple package `contra-tracer` does not depend on further packages and thus is lightweight in integration into libraries. It defines the central type `Tracer m a` as a contravariant functor that can be passed to functions that need tracing of observables.  
 
-## package `iohk-monitoring`
+## package [`iohk-monitoring`](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/iohk-monitoring)
 The more complex package is `iohk-monitoring` which does the processing and routing of traced objects. Its central type is `Trace m a` which is an alias for `Tracer m (LogObject a)` where the _a_ stands for the type of textual messages, either `Text` or `String`. This is a tracer that passes around instances of `LogObject` that contains everything a log message requires: timestamp, severity level, named context, traced content.  
 
 1.) timestamp is taken when the LogObject is created  
