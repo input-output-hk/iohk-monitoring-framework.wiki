@@ -36,7 +36,7 @@ All these transactions has the same output(s): `recipientAddress` and amount `A`
 
 ## TPS control
 
-> describe how the TPS is controlled to a set level
+We receive TPS rate from CLI argument `--tps`. Submitter part is controlling TPS rate.
 
 ## Configuration
 
