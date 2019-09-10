@@ -42,3 +42,12 @@ We receive TPS rate from CLI argument `--tps`. Submitter part is controlling TPS
 
 > describe configuration parameters
 
+## Launch
+
+Transaction generator is a part of `cardano-cli` executable. It can be launched using `scripts/generator.sh` script. Example of command:
+
+```
+$ ./scripts/generator.sh -n 0
+```
+
+where `0` is an id of a node we will send transaction to.
