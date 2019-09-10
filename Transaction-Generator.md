@@ -20,7 +20,7 @@ Since `sourceAddress` (after initial transaction) contains all genesis funds, we
 
 > 1 UTxO entry (`sourceAddress` and amount `X`) -> `N` UTxO entries (`sourceAddress` and amount `X/N`).
 
-So we perform `N` splitting transactions in `createMoreFundCoins` function.
+So we perform `M` splitting transactions in `createMoreFundCoins` function, where `M` is calculated as `N/60`. 60 is a number of outputs per 1 splitting transaction (technically 60 is near the upper bound but not exceed the transaction size limit).
 
 ## input selection
 
