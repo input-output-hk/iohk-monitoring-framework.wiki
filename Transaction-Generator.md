@@ -22,19 +22,23 @@ Since `sourceAddress` (after initial transaction) contains all genesis funds, we
 
 So we perform `M` splitting transactions in `createMoreFundCoins` function, where `M` is calculated as `N/60`. 60 is a number of outputs per 1 splitting transaction (technically 60 is near the upper bound but not exceed the transaction size limit).
 
-## input selection
+The number `N` of UTxO entries is equal to (or more than) the number of transaction we want to generate (this number is taken from CLI argument `--num-of-txs`).
+
+## Input selection
 
 > describe input selection
 
-## transaction generation
+## Transaction generation
 
-> describe transaction logic to create new UTxO
+After we prepared required number of UTxO entries, we generate defined number of transactions.
+
+All these transactions has the same output(s): `recipientAddress` and amount `A`, where `A` is fixed amount of ADA. _Currently `A` is hardcoded, probably it should be talek from CLI argument._
 
 ## TPS control
 
 > describe how the TPS is controlled to a set level
 
-## configuration
+## Configuration
 
 > describe configuration parameters
 
