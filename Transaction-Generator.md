@@ -32,7 +32,7 @@ After we performed splitting transactions, we have `N` of UTxO entries. All thes
 
 After we prepared required number of UTxO entries, we generate defined number of transactions.
 
-All these transactions has the same output(s): `recipientAddress` and amount `A`, where `A` is fixed amount of ADA. _Currently `A` is hardcoded, probably it should be talek from CLI argument._
+All these transactions has the same output(s): `recipientAddress` and amount `A`, where `A` is fixed amount of ADA. _Currently `A` is hardcoded, probably it should be taken from CLI argument._
 
 ## TPS control
 
