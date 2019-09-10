@@ -51,3 +51,5 @@ $ ./scripts/generator.sh -n 0
 ```
 
 where `0` is an id of a node we will send transaction to.
+
+Please make sure that local cluster is already launched (for example, using `scripts/shelley-testnet.sh` script).
