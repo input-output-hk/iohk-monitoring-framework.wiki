@@ -2,9 +2,17 @@ Generating a transaction is selecting inputs (UTxO), outputs, and amounts to tra
 
 The input selection is only valid on the set of unspent transaction outputs (UTxO). The transaction will create new UTxO that can be reused in future transactions. Some amount will be spent for the transaction costs and will reduce the available coins in the UTxO. (can we control tx costs? or set to zero?)
 
-## genesis generation
+## Prepare addresses
 
-> describe preparing initial genesis UTxO
+We receive (at least) 3 signing keys from CLI argument `--sig-key`. These keys will be used to create 3 addresses:
+
+1. `genesisAddress` - an address we send an initial (genesis) funds to. _This is the very first transaction_.
+2. `sourceAddress` - an address we use as a source for all further transactions.
+3. `recepientAddress` - an address we use as a recipient for all further transactions.
+
+## Genesis generation
+
+Genesis UTxO is generated from genesis signing key, in `extractGenesisFunds` function. Currently it's 1.4 billion of ADA. Then we prepare initial funds using `prepareInitialFunds` function: we perform the very first transaction to move all initial funds from `genesisAddress` to `sourceAddress`.
 
 ## input selection
 
