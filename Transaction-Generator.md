@@ -26,7 +26,7 @@ The number `N` of UTxO entries is equal to (or more than) the number of transact
 
 ## Input selection
 
-> describe input selection
+After we performed splitting transactions, we have `N` of UTxO entries. All these entries is storing in `availableFunds`. And when we prepare an input for a new transaction, we just find the first available output that contains sufficient amount of ADA. After we found it, it will be removed from `availableFunds`.
 
 ## Transaction generation
 
