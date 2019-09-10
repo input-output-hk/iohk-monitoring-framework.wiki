@@ -12,7 +12,15 @@ We receive (at least) 3 signing keys from CLI argument `--sig-key`. These keys w
 
 ## Genesis generation
 
-Genesis UTxO is generated from genesis signing key, in `extractGenesisFunds` function. Currently it's 1.4 billion of ADA. Then we prepare initial funds using `prepareInitialFunds` function: we perform the very first transaction to move all initial funds from `genesisAddress` to `sourceAddress`.
+Genesis UTxO is generated from genesis signing key, in `extractGenesisFunds` function. Currently it's 1.4 billion ADA. Then we prepare initial funds using `prepareInitialFunds` function: we perform the very first transaction to move all initial funds from `genesisAddress` to `sourceAddress`.
+
+## Creating additional UTxO entries
+
+Since `sourceAddress` (after initial transaction) contains all genesis funds, we have one single UTxO entry with 1.4 billion ADA. Now we have to split this amount to required number of UTxO entries, i.e.:
+
+> 1 UTxO entry (`sourceAddress` and amount `X`) -> `N` UTxO entries (`sourceAddress` and amount `X/N`).
+
+So we perform `N` splitting transactions in `createMoreFundCoins` function.
 
 ## input selection
 
