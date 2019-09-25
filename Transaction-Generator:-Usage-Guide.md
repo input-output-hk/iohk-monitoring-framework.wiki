@@ -168,7 +168,7 @@ As you can see, `hash` of the first block is equal to `--genesis-hash` (see abov
 If you stuck with an error `psql: FATAL:  Peer authentication failed for user "cexplorer"`, you probably need to change PostgreSQL configuration files. Examples:
 
 ```
-$ cat pg_hba.conf
+$ cat /etc/postgresql/11/main/pg_hba.conf
 local all all ident map=explorer-users
 local all shevchenko trust
 local all all ident
@@ -178,14 +178,14 @@ host    all             all             ::1/128                 md5
 ```
 
 ```
-$ cat pg_ident.conf
+$ cat /etc/postgresql/11/main/pg_ident.conf
 explorer-users /root cexplorer
 explorer-users /postgres cexplorer
 explorer-users /shevchenko cexplorer
 ```
 
 ```
-$ cat postgresql.conf
+$ cat /etc/postgresql/11/main/postgresql.conf
 data_directory = '/var/lib/postgresql/11/main'          
 hba_file = '/etc/postgresql/11/main/pg_hba.conf'        
 ident_file = '/etc/postgresql/11/main/pg_ident.conf'    
