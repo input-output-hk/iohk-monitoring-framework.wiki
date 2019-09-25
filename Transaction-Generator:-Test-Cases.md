@@ -5,7 +5,7 @@ This page describes the first benchmarking results of transaction generator.
 The first results was collected on this computer:
 
 1. CPU: **Intel Core i7-7500U 2.70GHz**
-2. Memory: **16 GB DDR4**
+2. Memory: **16 GB DDR4 2133 MHz**
 3. OS: **Debian 10 amd64**
 
 ## Run commands
