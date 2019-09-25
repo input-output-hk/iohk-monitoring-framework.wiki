@@ -118,7 +118,7 @@ $ ./launch_mainnet_exporter
 
 ### Cardano Explorer DB
 
-Since Cardano Explorer uses database to store an information, it is assumed that you have installed and configured PostgreSQL.
+Since Cardano Explorer uses database to store an information, it is assumed that you have installed and configured PostgreSQL. You can find database schema [here](https://github.com/input-output-hk/cardano-explorer/blob/master/schema/byron-schema.sql).
 
 To drop Explorer's database completely:
 
