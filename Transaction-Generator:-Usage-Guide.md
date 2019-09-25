@@ -186,9 +186,9 @@ explorer-users /shevchenko cexplorer
 
 ```
 $ cat postgresql.conf
-data_directory = '/var/lib/postgresql/11/main'          # use data in another directory
-hba_file = '/etc/postgresql/11/main/pg_hba.conf'        # host-based authentication file
-ident_file = '/etc/postgresql/11/main/pg_ident.conf'    # ident configuration file
+data_directory = '/var/lib/postgresql/11/main'          
+hba_file = '/etc/postgresql/11/main/pg_hba.conf'        
+ident_file = '/etc/postgresql/11/main/pg_ident.conf'    
 log_destination = 'stderr'
 listen_addresses = 'localhost'
 port = 5432
