@@ -255,3 +255,22 @@ and then read this file:
 ```
 [root@a1:~]# vi sample.txt
 ```
+
+## Run transaction generator
+
+WIP!
+
+Since transaction generator should submit transactions to the cluster, it must connect to some "target" node to submit transactions to. Currently the only way to do it is to launch transaction generator right on the server where "target" node is running.
+
+**IMPORTANT**: this behavior is not the best one, because in this case we'll get unfair results. In the future cluster's configuration will be changed and transaction generator will be launched on another server.
+
+To launch transaction generator we have to use parameters corresponding to the running node (and we already saw these parameters from `ps aux | grep cardano-node` command), so:
+
+```
+/nix/store/4j5v01jk165pjpycjm15pszs0d6igx6h-cardano-node-exes/bin/cardano-cli --log-config /nix/store/3p6qy98qxcpg23wc3gwwj4s1zd5j7w73-iohk-monitoring-config.yaml --signing-key /var/lib/keys/cardano-node --real-pbft --genesis-file /nix/store/qhjwnmxb11ab1hc72q9g29dsbmbds2y8-genesis.json --genesis-hash c8b2ef02574d10bf23c2cd4a8c4022a9285f366af64b2544b317e2175b94f5a3 generate-txs --topology /nix/store/5bc10igcvn89qhzb5xabkyk8jk4fi556-topology.json --num-of-txs 10000 --outputs-per-tx 1 --tx-fee 1000000 --tps 100
+
+--sig-key configuration/33873/delegate-keys.000.key
+--sig-key configuration/33873/delegate-keys.001.key
+--sig-key configuration/33873/delegate-keys.002.key
+ --node-id 0 
+```
