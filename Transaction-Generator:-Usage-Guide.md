@@ -235,3 +235,23 @@ Let's check if the node is running and what configuration it is running with:
 [root@a1:~]# ps aux | grep cardano-node
 cardano+   859  0.0  0.2 1074313164 22452 ?    Ssl  Oct02   0:27 /nix/store/4j5v01jk165pjpycjm15pszs0d6igx6h-cardano-node-exes/bin/cardano-node --genesis-file /nix/store/qhjwnmxb11ab1hc72q9g29dsbmbds2y8-genesis.json --genesis-hash c8b2ef02574d10bf23c2cd4a8c4022a9285f366af64b2544b317e2175b94f5a3 --log-config /nix/store/3p6qy98qxcpg23wc3gwwj4s1zd5j7w73-iohk-monitoring-config.yaml --database-path /var/lib/cardano-node/db-testnet --socket-dir /run/cardano-node --topology /nix/store/5bc10igcvn89qhzb5xabkyk8jk4fi556-topology.json --real-pbft --node-id 0 --host-addr 172.31.6.162 --port 3001 --pbft-signature-threshold 0.9 --signing-key /var/lib/keys/cardano-node
 ```
+
+## Read the log
+
+It is possible to read a log produced by a node:
+
+```
+[root@a1:~]# journalctl -f -u cardano-node
+```
+
+Drop the `-f` flag to get the full history. You can also add `--since 2019-09-01` and `--until 2019-10-01` to restrict it to a time-range, for example:
+
+```
+[root@a1:~]# journalctl -u cardano-node --since 2019-10-01 --until 2019-10-03 > sample.txt
+```
+
+and then read this file:
+
+```
+[root@a1:~]# vi sample.txt
+```
