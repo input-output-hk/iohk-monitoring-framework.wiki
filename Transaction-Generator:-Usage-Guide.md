@@ -193,3 +193,45 @@ log_destination = 'stderr'
 listen_addresses = 'localhost'
 port = 5432
 ```
+
+## Work with real (distributed) cluster
+
+Running transaction generator on the local cluster (which is launched on the one computer) is the simplest possible way, but in this case we'll get "an ideal values" without any network latency. Real-life measurements can be obtained only from distributed cluster: nodes are working on the different computers in the different world regions.
+
+## Set up and run a cluster
+
+There is no describing of this procedure in this document: it is assumed that such a cluster already exists and works, it is responsibility of DevOps team to do it.
+
+As an example there is the simplest possible distributed cluster from 3 nodes working in three regions.
+
+## Login to staging server
+
+Since the servers (which host running nodes) exist in AWS environment, it is possible to get an access to them from `staging` server. Please make sure you have an access to it.
+
+Login to `cardano-deployer` server as `staging`:
+
+```
+$ ssh staging@18.196.206.34
+Last login: Thu Oct  3 10:24:15 2019 from 37.252.89.158
+staging@cardano-deployer:~$
+```
+
+## Login to node server
+
+Now it is possible to login to server which hosts some of nodes. For example, there are 3 nodes in the current cluster: `a1`, `b1`, `c1`. To login to the server which hosts `a1` node use this command:
+
+```
+staging@cardano-deployer:~$ nixops ssh -d latency-tests a1
+Last login: Thu Oct  3 04:04:18 2019 from 18.196.206.34
+
+[root@a1:~]#
+```
+
+## Check the node
+
+Let's check if the node is running and what configuration it is running with:
+
+```
+[root@a1:~]# ps aux | grep cardano-node
+cardano+   859  0.0  0.2 1074313164 22452 ?    Ssl  Oct02   0:27 /nix/store/4j5v01jk165pjpycjm15pszs0d6igx6h-cardano-node-exes/bin/cardano-node --genesis-file /nix/store/qhjwnmxb11ab1hc72q9g29dsbmbds2y8-genesis.json --genesis-hash c8b2ef02574d10bf23c2cd4a8c4022a9285f366af64b2544b317e2175b94f5a3 --log-config /nix/store/3p6qy98qxcpg23wc3gwwj4s1zd5j7w73-iohk-monitoring-config.yaml --database-path /var/lib/cardano-node/db-testnet --socket-dir /run/cardano-node --topology /nix/store/5bc10igcvn89qhzb5xabkyk8jk4fi556-topology.json --real-pbft --node-id 0 --host-addr 172.31.6.162 --port 3001 --pbft-signature-threshold 0.9 --signing-key /var/lib/keys/cardano-node
+```
