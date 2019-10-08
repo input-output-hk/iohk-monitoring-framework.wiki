@@ -269,3 +269,13 @@ To launch transaction generator we have to use parameters corresponding to the r
 ```
 
 **IMPORTANT**: Please note that _currently_ `--sig-key`s are taken from the root of current server. This is because these keys were copied manually from `cardano-deployer` server. It is temporary solution!
+
+## Misc
+
+### Copy delegate keys
+
+To copy delegate key to particular server (for example, `a1`), use this command
+
+```
+staging@cardano-deployer:~$ nixops scp -d latency-tests --to a1 latency-tests-keys/delegate-keys.000.key /root
+```
