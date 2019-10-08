@@ -1,6 +1,3 @@
-* auto-gen TOC:
-{:toc}
-
 This page describes how to build transaction generator, launch it and check the results.
 
 ## Generator command
@@ -281,4 +278,14 @@ To copy delegate key to particular server (for example, `a1`), use this command
 
 ```
 staging@cardano-deployer:~$ nixops scp -d latency-tests --to a1 latency-tests-keys/delegate-keys.000.key /root
+```
+
+### Clean nodes' databases
+
+WIP!
+
+To clean up nodes' databases, use this command:
+
+```
+staging@cardano-deployer:~$ nixops ssh-for-all -d latency-tests ...
 ```
