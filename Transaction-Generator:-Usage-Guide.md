@@ -1,3 +1,6 @@
+* auto-gen TOC:
+{:toc}
+
 This page describes how to build transaction generator, launch it and check the results.
 
 ## Generator command
