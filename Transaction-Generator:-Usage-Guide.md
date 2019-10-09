@@ -305,6 +305,8 @@ In case of success you will see something like this:
 latency-tests> deployment finished successfully
 ```
 
+Please note that servers are working on NixOS, so all the paths to executables are immutable by definition. Make sure that after re-deployment you check the new `/nix/store`-path to executables `cardano-node` and `cardano-cli`.
+
 ## Misc
 
 ### Copy delegate keys
