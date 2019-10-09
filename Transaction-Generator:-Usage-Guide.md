@@ -282,10 +282,14 @@ staging@cardano-deployer:~$ nixops scp -d latency-tests --to a1 latency-tests-ke
 
 ### Clean nodes' databases
 
-WIP!
-
-To clean up nodes' databases, use this command:
+To clean up nodes' databases, use these commands. First of all, stop the nodes:
 
 ```
-staging@cardano-deployer:~$ nixops ssh-for-all -d latency-tests ...
+staging@cardano-deployer:~$ nixops ssh-for-all -d latency-tests systemctl stop cardano-node
+```
+
+Then wipe the state:
+
+```
+staging@cardano-deployer:~$ nixops ssh-for-all -d latency-tests rm -rf /var/lib/cardano-node/db-testnet-0
 ```
