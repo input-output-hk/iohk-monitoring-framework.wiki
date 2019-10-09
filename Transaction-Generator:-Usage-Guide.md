@@ -270,6 +270,41 @@ To launch transaction generator we have to use parameters corresponding to the r
 
 **IMPORTANT**: Please note that _currently_ `--sig-key`s are taken from the root of current server. This is because these keys were copied manually from `cardano-deployer` server. It is temporary solution!
 
+## Re-deploy a cluster
+
+Go to cluster's subdirectory (in this example it's `latency-tests`):
+
+```
+staging@cardano-deployer:~$ cd latency-tests
+```
+
+Then:
+
+```
+staging@cardano-deployer:~$ nix-shell
+```
+
+Now update `cardano-node`s using particular branch:
+
+```
+staging@cardano-deployer:~$ niv update cardano-node -b master
+```
+
+where `master` is the name of branch.
+
+Finally deploy it:
+
+```
+staging@cardano-deployer:~$ nixops deploy -d latency-tests
+```
+
+In case of success you will see something like this:
+
+```
+...
+latency-tests> deployment finished successfully
+```
+
 ## Misc
 
 ### Copy delegate keys
