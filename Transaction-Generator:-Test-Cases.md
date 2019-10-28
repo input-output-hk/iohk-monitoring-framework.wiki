@@ -36,3 +36,21 @@ $ ./scripts/generator.sh -n 0
 1. Each benchmarking transaction has 1 input and 1 output, with fixed amount of money (100 ADA).
 2. Slot duration = 20 sec.
 3. `txNumServiceTime` = 0
+
+## Transactions with Additional Size
+
+Please note that these results are from local cluster testing (so there's no real-world network latency).
+
+| Number of nodes | Number of txs | Inputs | Outputs | Add tx size, bytes | Time  |
+| --------------- | ------------- | ------ | ------- | ------------------ | ----- |
+| 3               | 1000          | 1      | 1       | 0                  | 1:40  |
+| 3               | 1000          | 1      | 1       | 128                | 1:40  |
+| 3               | 1000          | 1      | 1       | 256                | 1:41  |
+| 3               | 1000          | 1      | 1       | 512                | 1:41  |
+| 3               | 1000          | 1      | 1       | 1024               | 1:42  |
+| 3               | 1000          | 1      | 1       | 2048               | 1:45  |
+| 3               | 1000          | 1      | 1       | 4096               | 1:47  |
+| 3               | 1000          | 1      | 1       | 8192               | 1:47  |
+| 3               | 1000          | 1      | 1       | 10240              | 1:48  |
+| 3               | 1000          | 1      | 1       | 12288              | 1:52  |
+| 3               | 1000          | 1      | 1       | 14336              | 1:52  |
