@@ -22,7 +22,7 @@ Run a generator (in another terminal):
 
 ```
 $ cd cardano-node
-$ ./scripts/generator.sh -n 0
+$ ./scripts/generator.sh --node-id 0
 ```
 
 ## Settings #1
