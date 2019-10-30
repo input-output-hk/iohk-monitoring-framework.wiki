@@ -53,7 +53,7 @@ Transaction generator is using following CLI arguments:
 Transaction generator is a part of `cardano-cli` executable (`generate-txs` command). It can be launched using `scripts/generator.sh` script. Example of command:
 
 ```
-$ ./scripts/generator.sh -n 0
+$ ./scripts/generator.sh --node-id 0
 ```
 
 where `0` is an id of a node we will send transaction to.
