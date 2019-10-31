@@ -50,6 +50,18 @@ There are following CLI arguments we use to set generator up:
 
 Please note that currently we _have to_ provide at least 3 keys (using `--sig-key` argument): for genesis address, for source address and for recipient address.
 
+To get help info about generator-related arguments use this command:
+
+```
+$ stack exec -- cardano-cli generate-txs --help
+```
+
+or this one:
+
+```
+$ cabal new-run -- cardano-cli generate-txs --help
+```
+
 ## Transactions
 
 Transacrion generator generates 3 "kinds" of transactions:
