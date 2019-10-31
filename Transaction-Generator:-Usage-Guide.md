@@ -350,3 +350,38 @@ Now start nodes again:
 ```
 staging@cardano-deployer:~$ nixops ssh-for-each -d latency-tests systemctl start cardano-node
 ```
+
+## `cardano-explorer` without Nix
+
+This is a temporary draft, devops will change it soon.
+
+```
+$ stack build
+```
+
+```
+$ cat launch_mainnet_exporter.sh 
+#!/bin/bash
+
+mkdir -p log-dir
+
+# work around a bug in cardano-node
+mkdir -p configuration
+cp -f /home/shevchenko/Code/cardano-node/configuration/log-configuration.yaml configuration/log-configuration.yaml
+# end of work-around
+
+stack exec -- cardano-explorer-node --log-config /home/shevchenko/Code/cardano-node/configuration/log-configuration.yaml \
+  --genesis-hash db60f5877ac3032b401e53bf5c91d4fe84b6cb993582ffcf4c10828407127386 \
+  --genesis-file /home/shevchenko/Code/cardano-node/configuration/b0109/genesis.json \
+  --socket-path /home/shevchenko/Code/cardano-node/socket/node1.socket \
+  --schema-dir /home/shevchenko/Code/cardano-explorer/schema
+```
+
+```
+$ cat pgpass 
+localhost:5432:cexplorer:cexplorer:cexplorer
+```
+
+```
+$ PGUSER=cexplorer PGHOST=localhost PGPORT=5432 PGPASSFILE=pgpass ./launch_mainnet_exporter.sh
+```
