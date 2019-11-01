@@ -1,4 +1,4 @@
-Logging is the process of capturing observables and processing them, including eventual output to the console or in a file.  
+Logging is the process of capturing observables and processing them, including eventual output to the console or in a file. Log files are managed by [[Log rotation]] that can be configured how many files to keep and how large they can become.  
 We distinguish between two levels of logging: first, the capturing of observables using the `contra-tracer` package, second the processing and routing of `LogObject` via the switchboard in package `iohk-monitoring`.  
 
 ## package [`contra-tracer`](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/contra-tracer)
