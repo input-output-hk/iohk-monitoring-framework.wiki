@@ -37,6 +37,55 @@ $ ./scripts/generator.sh --node-id 0
 2. Slot duration = 20 sec.
 3. `txNumServiceTime` = 0
 
+## Testing Setup
+
+Build `cardano-node` with `cabal`:
+
+```
+$ cd cardano-node
+$ cabal new-build all
+```
+
+Then clean previous databases:
+
+```
+$ rm -rf db-*
+```
+
+After that correct `scripts/shelley-testnet.sh`:
+
+1. Remove `--live-view` option (https://github.com/input-output-hk/cardano-node/blob/master/scripts/shelley-testnet.sh#L25)
+2. Redirect all nodes' outputs to tmp-files (https://github.com/input-output-hk/cardano-node/blob/master/scripts/shelley-testnet.sh#L59-L63). These tmp-files will contain all output and we will analyze them later. 
+
+Run the cluster:
+
+```
+$ tmux
+$ ./scripts/shelley-testnet.sh
+```
+
+Now change CLI arguments in the `scripts/generator.sh` script (https://github.com/input-output-hk/cardano-node/blob/master/scripts/generator.sh#L21-L26).
+
+Then run tx generator:
+
+```
+$ ./scripts/generator.sh --node-id 0
+```
+
+which means that generator will send all transactions to the node `0`.
+
+Now wait some time (for example, for 1000 txs it's about 2 minutes), after that we can kill tx generator and all nodes.
+
+Then check those tmp-files which contain output of the nodes. For example, `/tmp/NODE1` from node `1`, if we generate 1000 txs, check these lines with timestamps:
+
+```
+...
+[2019-11-01 08:21:29.54 UTC] txsInMempool = 1
+...
+[2019-11-01 08:23:11.98 UTC] txsInMempool = 1000
+...
+```
+
 ## Transactions with Additional Size
 
 Please note that these results are from local cluster testing (so there's no real-world network latency).
