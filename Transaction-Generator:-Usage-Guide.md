@@ -31,7 +31,7 @@ Please note that you _have to_ launch this cluster in the `tmux` session. By def
 To launch a generator use `scripts/generator.sh` script from the root of `cardano-node` repository. Example of command:
 
 ```
-$ ./scripts/generator.sh -n 0
+$ ./scripts/generator.sh --node-id 0
 ```
 
 where `-n 0` is an index of the node we're going to talk with. Since we already have a working cluster (see above) we have to choose some node to submit generated transactions to, by default we take the first node.
