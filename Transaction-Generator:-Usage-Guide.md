@@ -354,10 +354,10 @@ cabal new-run -- exe:cardano-cli --log-config ../log-config/log-config-0.yaml --
 
 ## Re-deploy a cluster
 
-Go to cluster's subdirectory (in this example it's `latency-tests`):
+Go to cluster's subdirectory:
 
 ```
-staging@cardano-deployer:~$ cd latency-tests
+staging@cardano-deployer:~$ cd david/cardano-ops
 ```
 
 Then:
@@ -374,17 +374,23 @@ staging@cardano-deployer:~$ niv update cardano-node -b master
 
 where `master` is the name of branch.
 
+Before deploy please do this export:
+
+```
+export NIX_PATH="nixpkgs=$(nix eval '(import ./nix {}).path')"
+```
+
 Finally deploy it:
 
 ```
-staging@cardano-deployer:~$ nixops deploy -d latency-tests
+staging@cardano-deployer:~$ nixops deploy -d shelley-aws
 ```
 
 In case of success you will see something like this:
 
 ```
 ...
-latency-tests> deployment finished successfully
+shelley-aws> deployment finished successfully
 ```
 
 Please note that servers are working on NixOS, so all the paths to executables are immutable by definition. Make sure that after re-deployment you check the new `/nix/store`-path to executables `cardano-node` and `cardano-cli`.
@@ -396,7 +402,7 @@ Please note that servers are working on NixOS, so all the paths to executables a
 To copy delegate key to particular server (for example, `a1`), use this command
 
 ```
-staging@cardano-deployer:~$ nixops scp -d latency-tests --to a1 latency-tests-keys/delegate-keys.000.key /root
+staging@cardano-deployer:~$ nixops scp -d shelley-aws --to a1 dshevchenko/keys/delegate-keys.000.key /root
 ```
 
 ### Clean nodes' databases
@@ -404,19 +410,19 @@ staging@cardano-deployer:~$ nixops scp -d latency-tests --to a1 latency-tests-ke
 To clean up nodes' databases, use these commands. First of all, stop the nodes:
 
 ```
-staging@cardano-deployer:~$ nixops ssh-for-each -d latency-tests systemctl stop cardano-node
+staging@cardano-deployer:~$ nixops ssh-for-each -d shelley-aws systemctl stop cardano-node
 ```
 
 Then wipe the state:
 
 ```
-staging@cardano-deployer:~$ nixops ssh-for-each -d latency-tests -- rm -rf /var/lib/cardano-node/db-testnet-0
+staging@cardano-deployer:~$ nixops ssh-for-each -d shelley-aws -- rm -rf /var/lib/cardano-node/db-testnet-0
 ```
 
 Now start nodes again:
 
 ```
-staging@cardano-deployer:~$ nixops ssh-for-each -d latency-tests systemctl start cardano-node
+staging@cardano-deployer:~$ nixops ssh-for-each -d shelley-aws systemctl start cardano-node
 ```
 
 ## `cardano-explorer` without Nix
