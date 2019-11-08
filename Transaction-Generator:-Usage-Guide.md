@@ -216,7 +216,7 @@ Running transaction generator on the local cluster (which is launched on the one
 
 There is no describing of this procedure in this document: it is assumed that such a cluster already exists and works, it is responsibility of DevOps team to do it.
 
-As an example there is the simplest possible distributed cluster from 3 nodes working in three regions.
+As an example there is the simplest possible (physically distributed) cluster from 3 nodes working in three world regions.
 
 ## Login to staging server
 
@@ -230,13 +230,81 @@ Last login: Thu Oct  3 10:24:15 2019 from 37.252.89.158
 staging@cardano-deployer:~$
 ```
 
-## Login to node server
+## Benchmarking directory structure
+
+Currently, there's a directory `dshevchenko` in the root of `cardano-deployer` server with the following structure: 
+
+```
+dshevchenko/
+    cardano-node-1/
+        ... Code of the node 1
+    cardano-node-2/
+        ... Code of the node 2
+    cardano-node-3/
+        ... Code of the node 3
+    cert/
+        delegation-cert.000.json
+        delegation-cert.001.json
+        delegation-cert.002.json
+    genesis.json
+    keys/
+        delegate-keys.000.key
+        delegate-keys.001.key
+        delegate-keys.002.key
+    log-config/
+        log-config-0.yaml
+        log-config-1.yaml
+        log-config-2.yaml
+    topology/
+        topology-node-1.json
+        topology-node-2.json
+        topology-node-3.json
+```
+
+These 3 nodes are corresponding to 3 nodes of the cluster (`a1`, `b1` and `c1`). Since it is technically impossible to connect transaction generator to the node of a cluster _directly_, we need at least one _local_ node `N` which will be able to connect to some node of the cluster, and then generator will be connected to this node `N` (using UNIX socket). It can be shown like this:
+
+```
+Local machine (e.g. staging)                        Real cluster
+
++----------------------------------+
+| local tx gen -----> local node N ---------------> node a1
++----------------------------------+                node b1
+                                                    node c1
+```
+
+In this case all transactions will be submitted to the node `a1` via node `N`. But it is possible to launch three instances of generator and three instances of the local node, in this case model can be shown like this: 
+
+```
+Local machine (e.g. staging)                        Real cluster
+
++----------------------------------+
+| local tx gen 1 --> local node N1 ---------------> node a1
+|                                  |
+| local tx gen 2 --> local node N2 ---------------> node b1
+|                                  |
+| local tx gen 3 --> local node N3 ---------------> node c1
++----------------------------------+
+```
+
+In this case transactions will be submitted to _all_ nodes of the cluster, it is more real-life scenario.
+
+## Run local node
+
+This is an example of complete commands how to launch local node `N1`:
+
+```
+$ cd cardano-node-1
+$ nix-shell
+$ cabal new-build all
+$ cabal new-run -- exe:cardano-node --log-config ../log-config/log-config-0.yaml --signing-key ../keys/delegate-keys.000.key --delegation-certificate ../cert/delegation-cert.000.json --node-id 0 --port 3000 --genesis-file ../genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a --pbft-signature-threshold 0.9 --require-network-magic --database-path db --topology ../topology/topology-node-1.json --real-pbft --tracing-verbosity-maximal --trace-block-fetch-decisions --trace-tx-inbound --trace-tx-outbound --trace-local-tx-submission-server --trace-mempool --trace-forge --trace-chain-db --trace-chain-sync-protocol --trace-chain-sync-client --trace-chain-sync-block-server --trace-chain-sync-header-server --trace-block-fetch-protocol --trace-block-fetch-client --trace-block-fetch-server --trace-tx-submission-protocol --trace-local-chain-sync-protocol --trace-local-tx-submission-protocol > /tmp/NODE-1
+```
+
+## Login to real node server
 
 Now it is possible to login to server which hosts some of nodes. For example, there are 3 nodes in the current cluster: `a1`, `b1`, `c1`. To login to the server which hosts `a1` node use this command:
 
 ```
-staging@cardano-deployer:~$ nixops ssh -d latency-tests a1
-Last login: Thu Oct  3 04:04:18 2019 from 18.196.206.34
+staging@cardano-deployer:~$ nixops ssh -d shelley-aws a1
 
 [root@a1:~]#
 ```
@@ -247,7 +315,7 @@ Let's check if the node is running and what configuration it is running with:
 
 ```
 [root@a1:~]# ps aux | grep cardano-node
-cardano+   859  0.0  0.2 1074313164 22452 ?    Ssl  Oct02   0:27 /nix/store/4j5v01jk165pjpycjm15pszs0d6igx6h-cardano-node-exes/bin/cardano-node --genesis-file /nix/store/qhjwnmxb11ab1hc72q9g29dsbmbds2y8-genesis.json --genesis-hash c8b2ef02574d10bf23c2cd4a8c4022a9285f366af64b2544b317e2175b94f5a3 --log-config /nix/store/3p6qy98qxcpg23wc3gwwj4s1zd5j7w73-iohk-monitoring-config.yaml --database-path /var/lib/cardano-node/db-testnet --socket-dir /run/cardano-node --topology /nix/store/5bc10igcvn89qhzb5xabkyk8jk4fi556-topology.json --real-pbft --node-id 0 --host-addr 172.31.6.162 --port 3001 --pbft-signature-threshold 0.9 --signing-key /var/lib/keys/cardano-node
+cardano+ 23120  0.2 16.2 1074462292 80480 ?    Ssl  Nov07   3:19 /nix/store/aac92zm4jqy76vh626xzdfni9ndcd88a-cardano-node-exes/bin/cardano-node --genesis-file /nix/store/bpnvc57j8v5s3imc2yi7iy6050qnggbd-genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a --log-config /nix/store/b4skln4dbvx0n4yi25khd3xl6mgzzm4i-log-config.json --database-path /var/lib/cardano-node/db-testnet --socket-dir /run/cardano-node --topology /nix/store/33mmhh97lfx7d1x70djg1ba46s6k25xh-topology.yaml --real-pbft --node-id 0 --host-addr 172.31.35.144 --port 3001 --pbft-signature-threshold 0.9 --signing-key /nix/store/y8k4ia7l4rk2caz3xlpby573a3bv3xy6-delegate-keys.000.key --delegation-certificate /nix/store/9yisxnpm6a4pva3gjv7w515nbsbv4y21-delegation-cert.000.json
 ```
 
 ## Read the log
@@ -279,7 +347,7 @@ Since transaction generator should submit transactions to the cluster, it must c
 To launch transaction generator we have to use parameters corresponding to the running node (and we already saw these parameters from `ps aux | grep cardano-node` command), so:
 
 ```
-/nix/store/m2si823d3i5dvv7rxd5hjh97i4m75gq2-cardano-node-exes/bin/cardano-cli --log-config /nix/store/3p6qy98qxcpg23wc3gwwj4s1zd5j7w73-iohk-monitoring-config.yaml --signing-key /var/lib/keys/cardano-node --real-pbft --genesis-file /nix/store/qhjwnmxb11ab1hc72q9g29dsbmbds2y8-genesis.json --genesis-hash c8b2ef02574d10bf23c2cd4a8c4022a9285f366af64b2544b317e2175b94f5a3 --socket-dir /run/cardano-node generate-txs --topology /nix/store/5bc10igcvn89qhzb5xabkyk8jk4fi556-topology.json --num-of-txs 10000 --outputs-per-tx 1 --tx-fee 1000000 --tps 100 --sig-key /root/delegate-keys.000.key --sig-key /root/delegate-keys.001.key --sig-key /root/delegate-keys.002.key --node-id 0 
+cabal new-run -- exe:cardano-cli --log-config ../log-config/log-config-0.yaml --signing-key ../keys/delegate-keys.000.key --delegation-certificate ../cert/delegation-cert.000.json --real-pbft --genesis-file ../genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a generate-txs --topology ../topology/topology-node-1.json --num-of-txs 2 --inputs-per-tx 1 --outputs-per-tx 1 --tx-fee 1000000 --tps 10 --add-tx-size 100 --sig-key ../keys/delegate-keys.000.key --sig-key ../keys/delegate-keys.001.key --sig-key ../keys/delegate-keys.002.key --node-id 0
 ```
 
 **IMPORTANT**: Please note that _currently_ `--sig-key`s are taken from the root of current server. This is because these keys were copied manually from `cardano-deployer` server. It is temporary solution!
