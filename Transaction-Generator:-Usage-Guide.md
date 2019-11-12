@@ -258,6 +258,8 @@ dshevchenko/
         topology-node-3.json
 ```
 
+`cardano-node` will be used to build `cardano-cli`, because transaction generator is a part of it.
+
 ## Login to real node server
 
 Now it is possible to login to server which hosts some of nodes. For example, there are 3 nodes in the current cluster: `a1`, `b1`, `c1`. To login to the server which hosts `a1` node use this command:
