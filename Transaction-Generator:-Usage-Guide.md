@@ -237,12 +237,8 @@ Currently, there's a directory `dshevchenko` in the root of `cardano-deployer` s
 
 ```
 dshevchenko/
-    cardano-node-1/
-        ... Code of the node 1
-    cardano-node-2/
-        ... Code of the node 2
-    cardano-node-3/
-        ... Code of the node 3
+    cardano-node
+        ... Code of the node, for cardano-cli
     cert/
         delegation-cert.000.json
         delegation-cert.001.json
@@ -260,44 +256,6 @@ dshevchenko/
         topology-node-1.json
         topology-node-2.json
         topology-node-3.json
-```
-
-These 3 nodes are corresponding to 3 nodes of the cluster (`a1`, `b1` and `c1`). Since it is technically impossible to connect transaction generator to the node of a cluster _directly_, we need at least one _local_ node `N` which will be able to connect to some node of the cluster, and then generator will be connected to this node `N` (using UNIX socket). It can be shown like this:
-
-```
-Local machine (e.g. staging)                        Real cluster
-
-+----------------------------------+
-| local tx gen -----> local node N ---------------> node a1
-+----------------------------------+                node b1
-                                                    node c1
-```
-
-In this case all transactions will be submitted to the node `a1` via node `N`. But it is possible to launch three instances of generator and three instances of the local node, in this case model can be shown like this: 
-
-```
-Local machine (e.g. staging)                        Real cluster
-
-+----------------------------------+
-| local tx gen 1 --> local node N1 ---------------> node a1
-|                                  |
-| local tx gen 2 --> local node N2 ---------------> node b1
-|                                  |
-| local tx gen 3 --> local node N3 ---------------> node c1
-+----------------------------------+
-```
-
-In this case transactions will be submitted to _all_ nodes of the cluster, it is more real-life scenario.
-
-## Run local node
-
-This is an example of complete commands how to launch local node `N1`:
-
-```
-$ cd cardano-node-1
-$ nix-shell
-$ cabal new-build all
-$ cabal new-run -- exe:cardano-node --log-config ../log-config/log-config-0.yaml --signing-key ../keys/delegate-keys.000.key --delegation-certificate ../cert/delegation-cert.000.json --node-id 0 --port 3000 --genesis-file ../genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a --pbft-signature-threshold 0.9 --require-network-magic --database-path db --topology ../topology/topology-node-1.json --real-pbft --tracing-verbosity-maximal --trace-block-fetch-decisions --trace-tx-inbound --trace-tx-outbound --trace-local-tx-submission-server --trace-mempool --trace-forge --trace-chain-db --trace-chain-sync-protocol --trace-chain-sync-client --trace-chain-sync-block-server --trace-chain-sync-header-server --trace-block-fetch-protocol --trace-block-fetch-client --trace-block-fetch-server --trace-tx-submission-protocol --trace-local-chain-sync-protocol --trace-local-tx-submission-protocol > /tmp/NODE-1
 ```
 
 ## Login to real node server
