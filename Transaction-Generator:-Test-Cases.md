@@ -69,7 +69,7 @@ Now change CLI arguments in the `scripts/generator.sh` script (https://github.co
 Then run tx generator:
 
 ```
-$ ./scripts/generator.sh --node-id 0
+$ ./scripts/generator.sh --target-node-id 0
 ```
 
 which means that generator will send all transactions to the node `0`.
