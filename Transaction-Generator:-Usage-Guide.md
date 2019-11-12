@@ -31,7 +31,7 @@ Please note that you _have to_ launch this cluster in the `tmux` session. By def
 To launch a generator use `scripts/generator.sh` script from the root of `cardano-node` repository. Example of command:
 
 ```
-$ ./scripts/generator.sh --node-id 0
+$ ./scripts/generator.sh --target-node-id 0
 ```
 
 where `-n 0` is an index of the node we're going to talk with. Since we already have a working cluster (see above) we have to choose some node to submit generated transactions to, by default we take the first node.
@@ -347,7 +347,7 @@ Since transaction generator should submit transactions to the cluster, it must c
 To launch transaction generator we have to use parameters corresponding to the running node (and we already saw these parameters from `ps aux | grep cardano-node` command), so:
 
 ```
-cabal new-run -- exe:cardano-cli --log-config ../log-config/log-config-0.yaml --signing-key ../keys/delegate-keys.000.key --delegation-certificate ../cert/delegation-cert.000.json --real-pbft --genesis-file ../genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a generate-txs --topology ../topology/topology-node-1.json --num-of-txs 2 --inputs-per-tx 1 --outputs-per-tx 1 --tx-fee 1000000 --tps 10 --add-tx-size 100 --sig-key ../keys/delegate-keys.000.key --sig-key ../keys/delegate-keys.001.key --sig-key ../keys/delegate-keys.002.key --node-id 0
+cabal new-run -- exe:cardano-cli --log-config ../log-config/log-config-0.yaml --signing-key ../keys/delegate-keys.000.key --delegation-certificate ../cert/delegation-cert.000.json --real-pbft --genesis-file ../genesis.json --genesis-hash d3931233c9b1e22d18b94bed9713a929186ca0ef7e7a187fc2ab612a60a8e69a generate-txs --topology ../topology/topology-node-1.json --num-of-txs 2 --inputs-per-tx 1 --outputs-per-tx 1 --tx-fee 1000000 --tps 10 --add-tx-size 100 --sig-key ../keys/delegate-keys.000.key --sig-key ../keys/delegate-keys.001.key --sig-key ../keys/delegate-keys.002.key --target-node-id 0 --node-id 0
 ```
 
 **IMPORTANT**: Please note that _currently_ `--sig-key`s are taken from the root of current server. This is because these keys were copied manually from `cardano-deployer` server. It is temporary solution!
