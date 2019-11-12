@@ -40,13 +40,14 @@ where `-n 0` is an index of the node we're going to talk with. Since we already 
 
 There are following CLI arguments we use to set generator up:
 
-1. `--sig-key` is a path to `.key`-file (which contains signing key).
-2. `--num-of-txs` is a number of benchmarking transactions we'll generate.
-3. `--inputs-per-tx` is a number of inputs per 1 benchmarking transaction.
-4. `--outputs-per-tx` is a number of outputs per 1 benchmarking transaction.
-5. `--tx-fee` is a fee per transaction (in Lovelaces).
-6. `--tps` is a TPS (transactions per second) rate.
-7. `--add-tx-size` is an additional size of transaction, using `TxAttributes` (in bytes).
+1. `--target-node-id` is an id of node we'll send transactions to. Can be specified multiple times.
+2. `--sig-key` is a path to `.key`-file (which contains signing key).
+3. `--num-of-txs` is a number of benchmarking transactions we'll generate.
+4. `--inputs-per-tx` is a number of inputs per 1 benchmarking transaction.
+5. `--outputs-per-tx` is a number of outputs per 1 benchmarking transaction.
+6. `--tx-fee` is a fee per transaction (in Lovelaces).
+7. `--tps` is a TPS (transactions per second) rate.
+8. `--add-tx-size` is an additional size of transaction, using `TxAttributes` (in bytes).
 
 Please note that currently we _have to_ provide at least 3 keys (using `--sig-key` argument): for genesis address, for source address and for recipient address.
 
