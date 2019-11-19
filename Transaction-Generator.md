@@ -73,6 +73,6 @@ Transaction generator is a part of `cardano-cli` executable (`generate-txs` comm
 $ ./scripts/generator.sh --target-node-id 0
 ```
 
-where `0` is an id of a node we will send transaction to.
+where `0` is an id of a node we will send transaction to. Option `--target-node-id` can be defined multiple times.
 
 Please make sure that local cluster is **already** launched (for example, using `scripts/shelley-testnet.sh` script).
