@@ -40,20 +40,37 @@ We receive TPS rate from CLI argument `--tps`. Submitter part is controlling TPS
 
 ## Configuration
 
-Transaction generator is using following CLI arguments:
+There are following CLI arguments we use to set generator up:
 
-* `--num-of-txs` - number of transaction we want to generate.
-* `--outputs-per-tx` - number of outputs per transaction.
-* `--tx-fee` - fee per transaction (in Lovelaces).
-* `--tps` - TPS rate.
-* `--sig-key` - path to the signing key file. _Can be used multiple times_.
+1. `--target-node-id` is an id of node we'll send transactions to. Can be specified multiple times.
+2. `--sig-key` is a path to `.key`-file (which contains signing key).
+3. `--num-of-txs` is a number of benchmarking transactions we'll generate.
+4. `--inputs-per-tx` is a number of inputs per 1 benchmarking transaction.
+5. `--outputs-per-tx` is a number of outputs per 1 benchmarking transaction.
+6. `--tx-fee` is a fee per transaction (in Lovelaces).
+7. `--tps` is a TPS (transactions per second) rate.
+8. `--add-tx-size` is an additional size of transaction, using `TxAttributes` (in bytes).
+
+Please note that currently we _have to_ provide at least 3 keys (using `--sig-key` argument): for genesis address, for source address and for recipient address.
+
+To get help info about generator-related arguments use this command:
+
+```
+$ stack exec -- cardano-cli generate-txs --help
+```
+
+or this one:
+
+```
+$ cabal new-run -- cardano-cli generate-txs --help
+```
 
 ## Launch
 
 Transaction generator is a part of `cardano-cli` executable (`generate-txs` command). It can be launched using `scripts/generator.sh` script. Example of command:
 
 ```
-$ ./scripts/generator.sh --node-id 0
+$ ./scripts/generator.sh --target-node-id 0
 ```
 
 where `0` is an id of a node we will send transaction to.
