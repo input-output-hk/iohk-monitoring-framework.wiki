@@ -441,7 +441,7 @@ explorer                                          core nodes
 +------------------------------------+   -------> c
 ```
 
-We'll run tx generator on `explorer` machine (because it already contains `cardano-cli`).
+We'll run tx generator on `explorer` machine (because it already contains `cardano-explorer` which will allow us to check the blockchain).
 
 ### Deploy directory
 
