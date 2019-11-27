@@ -431,6 +431,18 @@ $ ssh dev@3.124.147.122
 
 Please make sure your SSH-key is here: https://github.com/input-output-hk/ops-lib/blob/master/overlays/ssh-keys.nix
 
+### Scheme
+
+```
+"Local" node machine                  Core nodes
+
+                            --------> a
+explorer -----> local node ---------> b
+                            --------> c
+```
+
+We'll run tx generator on `explorer` machine (because it already contains `cardano-cli`).
+
 ### Deploy directory
 
 ```
