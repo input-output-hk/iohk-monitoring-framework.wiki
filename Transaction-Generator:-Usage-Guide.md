@@ -434,11 +434,11 @@ Please make sure your SSH-key is here: https://github.com/input-output-hk/ops-li
 ### Scheme
 
 ```
-"Local" node machine                  Core nodes
+explorer                                          core nodes
 
-                            --------> a
-explorer -----> local node ---------> b
-                            --------> c
++------------------------------------+   -------> a
+| cardano-explorer ---> cardano-node | ---------> b
++------------------------------------+   -------> c
 ```
 
 We'll run tx generator on `explorer` machine (because it already contains `cardano-cli`).
