@@ -18,6 +18,12 @@ Once that is satisfied the actual logging is as simple as:
 
 An example is available at https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/examples/complex/Main.lhs#L394.
 
+## Kind-tagging the serialised messages
+
+The `ToObject` instance defines the entirety of the structured payload, and so unless you explicitly include a message designator field in the serialisation, you'll have trouble interpreting the structured log.
+
+A commonly used designator field name is "kind".
+
 # Configuration
 
 Let's assume that we want a JSON log file with structured payload -- that's easier for querying than text files.
@@ -47,6 +53,12 @@ In this section we'll be using the `jq` command (https://stedolan.github.io/jq/m
 
 Let's assume that you've got a JSON log file, as per the above description.
 
-Basic queries can then be performed as follows:
+## Basic filtering
 
-1. 
+JSON-encoded messages in the logfile will fall in two types -- those with a `data` field, and the rest.
+That `data` field would contain the structured values, and will only exist in messages which were emitted by code set up in a way we described above.
+
+Given that knowledge, and if you've followed the "Kind-tagging the serialised messages" section above, then you'll be able to easily select messages of a particular kind:
+
+```
+```
