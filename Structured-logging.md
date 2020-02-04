@@ -61,4 +61,25 @@ That `data` field would contain the structured values, and will only exist in me
 Given that knowledge, and if you've followed the "Kind-tagging the serialised messages" section above, then you'll be able to easily select messages of a particular kind:
 
 ```
+$ jq '.data | select(.kind == "TraceNoLedgerView" and .slot >= 23287)' logs/node-0.json
+{
+  "kind": "TraceNoLedgerView",
+  "slot": 23287
+}
+{
+  "kind": "TraceNoLedgerView",
+  "slot": 23288
+}
+```
+
+This `jq` pipeline (because it has a `|` and because that stands for a conceptual pipeline) means the following:
+
+1. take every JSON record from the logfile
+2. strip everything, but the `data` payload
+3. select only those records, which have `kind` equal to ` TraceNoLedgerView` _AND_ `slot` satisfies the condition.
+
+If you're, instead, interested in common fields, you could skip "narrowing" with the `.data` spec:
+
+```
+jq 'select(.data.kind == "TraceNoLedgerView" and .data.slot >= 23287 and .thread == "49")' logs/node-0.json
 ```
