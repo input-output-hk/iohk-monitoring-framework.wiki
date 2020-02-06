@@ -14,7 +14,7 @@ Once that is satisfied the actual logging is as simple as:
    ```haskell
         traceWith (toLogObject' StructuredLogging MaximalVerbosity tr) (Pet "bella" 8)
    ```
-..where the base trace is a plain `Trace IO Text`.
+..where the base trace is a plain `Trace m (LogObject a)`.
 
 An example is available at https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/examples/complex/Main.lhs#L394.
 
@@ -83,3 +83,9 @@ If you're, instead, interested in common fields, you could skip "narrowing" with
 ```
 jq 'select(.data.kind == "TraceNoLedgerView" and .data.slot >= 23287 and .thread == "49")' logs/node-0.json
 ```
+
+## Converting to CSV
+
+`jq` can be asked to emit CSV from the resultant fields:
+
+`jq '.data | select(.kind == "TraceMempoolValidateTxs") ' logs/node-0.log | jq -r ' [ .delta_t, .txsAccepted, .txsRejected, .txsRemoved ] | @csv' > test.csv`
