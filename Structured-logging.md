@@ -86,6 +86,6 @@ jq 'select(.data.kind == "TraceNoLedgerView" and .data.slot >= 23287 and .thread
 
 ## Converting to CSV
 
-`jq` can be asked to emit CSV from the resultant fields:
+`jq` can be asked to emit CSV from the resultant data stream, one row per array (which means you have to convert to an array first):
 
 `jq '.data | select(.kind == "TraceMempoolValidateTxs") ' logs/node-0.log | jq -r ' [ .delta_t, .txsAccepted, .txsRejected, .txsRemoved ] | @csv' > test.csv`
