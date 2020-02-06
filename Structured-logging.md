@@ -15,7 +15,7 @@ Once that is satisfied the actual logging is as simple as:
         traceWith (toLogObject' StructuredLogging MaximalVerbosity tr) (Pet "bella" 8)
    ```
 ..where the base trace has type `(Data.String.IsString a, ToObject a,
-                          Transformable a IO Pet) => Trace m a`.
+                          Transformable a IO Pet) => Trace m a` -- which can be satisfied by `Trace IO Text`.
 
 An example is available at https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/examples/complex/Main.lhs#L394.
 
