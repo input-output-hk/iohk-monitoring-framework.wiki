@@ -2,3 +2,10 @@ The Cardano node is able to send its metrics for an external process using `Trac
 
 ## Protocol
 
+`TraceForwarderBK` plugin sends its metrics as a list of `LogObject`s.
+
+## Links
+
+1. `LogObject a` [definition](https://github.com/input-output-hk/iohk-monitoring-framework/blob/e6be772eacb9a92d4e145f66fa1be37e99fddd28/iohk-monitoring/src/Cardano/BM/Data/LogItem.lhs#L68-L72).
+2. `TraceForwarderBK` [plugin](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/plugins/backend-trace-forwarder).
+3. `TraceAcceptorBK` [plugin](https://github.com/input-output-hk/iohk-monitoring-framework/tree/master/plugins/backend-trace-acceptor).
