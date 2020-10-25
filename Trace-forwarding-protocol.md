@@ -2,7 +2,14 @@ The Cardano node is able to send its metrics for an external process using `Trac
 
 ## Protocol
 
-`TraceForwarderBK` plugin sends its metrics as a list of `LogObject`s.
+`TraceForwarderBK` plugin sends its metrics as a pair of `ByteString`s:
+
+1. hostname,
+2. list of `LogObject`s:
+
+The hostname is a `ByteString` containing the name of host (for example, "linux") encoded in UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L256)).
+
+The list of `LogObject`s is a `ByteString` conaining `[LogObject a]` encoded to JSON as UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L260)).
 
 ## Links
 
