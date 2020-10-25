@@ -2,16 +2,20 @@ The Cardano node is able to send its metrics for an external process using `Trac
 
 ## Protocol
 
-`TraceForwarderBK` plugin sends its metrics as a pair of `ByteString`s (to be precise, `Data.ByteString.Char8`):
+`TraceForwarderBK` plugin sends its metrics as a pair of `ByteString`s:
 
-1. hostname,
-2. list of `LogObject`s:
+```
+HOSTNAME\nLIST_OF_LOGOBJECTS_AS_JSON
+```
 
-The hostname is a `ByteString` containing the name of host (for example, "linux") encoded in UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L256)).
+where:
 
-The list of `LogObject`s is a `ByteString` conaining `[LogObject a]` encoded to JSON as UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L260)).
+1. `HOSTNAME` is a `ByteString` containing the name of host (for example, "linux") encoded in UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L256)).
+2. `LIST_OF_LOGOBJECTS_AS_JSON` is a list of `LogObject`s as a `ByteString` conaining `[LogObject a]` encoded to JSON as UTF-8 ([source code](https://github.com/input-output-hk/iohk-monitoring-framework/blob/master/plugins/backend-trace-forwarder/src/Cardano/BM/Backend/TraceForwarder.lhs#L260)).
 
 ## Example
+
+This file can be sent to the external process: it contains the hostname `linux` and the list of 3 `LogObject`s with metrics `cardano.node.release`, `cardano.node.version` and `cardano.node.commit`.
 
 ```
 linux
