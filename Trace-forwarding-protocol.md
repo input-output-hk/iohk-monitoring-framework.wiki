@@ -15,12 +15,14 @@ where:
 
 ## Example
 
-This file can be sent to the external process: it contains the hostname `linux` and the list of 3 `LogObject`s with metrics `cardano.node.release`, `cardano.node.version` and `cardano.node.commit`.
+This example contains the hostname `linux` and the list of 3 `LogObject`s with metrics `cardano.node.release`, `cardano.node.version` and `cardano.node.commit`.
 
 ```
 linux
 [{"loname":"cardano.node.release","locontent":{"kind":"LogMessage","message":"ByronProtocol"},"lometa":{"tstamp":"2020-08-11T15:04:32.354943121Z","hostname":"linux","severity":"Notice","privacy":"Public","tid":"48"}},{"loname":"cardano.node.version","locontent":{"kind":"LogMessage","message":"1.18.0"},"lometa":{"tstamp":"2020-08-11T15:04:32.354943121Z","hostname":"linux","severity":"Notice","privacy":"Public","tid":"48"}},{"loname":"cardano.node.commit","locontent":{"kind":"LogMessage","message":"a0eb636"},"lometa":{"tstamp":"2020-08-11T15:04:32.354943121Z","hostname":"linux","severity":"Notice","privacy":"Public","tid":"48"}}]
 ```
+
+Please note that this is a _complete_ example: it can be stored to the file and directly submitted to the named pipe using `nc` program.
 
 ## Links
 
